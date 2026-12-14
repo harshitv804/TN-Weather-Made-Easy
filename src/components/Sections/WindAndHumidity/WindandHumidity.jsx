@@ -8,8 +8,8 @@ import LegendList from '../../LegendList.jsx';
 import SectionCard from '../../SectionCard.jsx';
 
 const DRY_WET_LEGEND = [
-  { color: 'brown', title: 'Brown', description: 'Dry air → less rain' },
-  { color: 'cyan', title: 'Cyan', description: 'Wet air → more rain' },
+  { color: 'brown', title: 'Brown', description: 'Dry air means less rain.' },
+  { color: 'cyan', title: 'Cyan', description: 'Wet air means more rain.' },
 ];
 
 const MapFrame = ({ title, src }) => (
@@ -31,18 +31,18 @@ const MapFrame = ({ title, src }) => (
 );
 
 const WindandHumidity = () => (
-  <SectionCard title="Wind ༄ and Dry Air 🏜️">
+  <SectionCard title="Wind and dry air">
     <InfoBox>
       <Typography variant="subtitle2" sx={{ mb: 1 }}>
-        How to read
+        How to read these maps
       </Typography>
       <InfoPoints
         columns={2}
         items={[
-          'Check for nearby thunderstorms first',
-          'Track cloud movement with Low & Low-Mid winds',
-          'Convergence zone → higher storm chance',
-          'Wet winds → clouds; dry winds → less rain',
+          'Check for thunderstorms near your area first.',
+          'Use low and low-mid level winds to track cloud movement.',
+          'A convergence zone raises the chance of thunderstorms.',
+          'Wet winds bring clouds, and dry winds reduce rain chances.',
         ]}
       />
     </InfoBox>
@@ -54,27 +54,27 @@ const WindandHumidity = () => (
         gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
       }}
     >
-      <Accordion expand title="Low Level Winds (1.5 km Altitude)">
+      <Accordion expand title="Low level winds at 1.5 km altitude">
         <MapFrame
-          title="Low level winds at 850 hPa"
+          title="Low level winds at 850 hectopascals"
           src="https://earth.nullschool.net/#current/wind/isobaric/850hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
         />
       </Accordion>
-      <Accordion expand title="Low-Mid Level Winds (3.0 km Altitude)">
+      <Accordion expand title="Low-mid level winds at 3 km altitude">
         <MapFrame
-          title="Low-mid level winds at 700 hPa"
+          title="Low-mid level winds at 700 hectopascals"
           src="https://earth.nullschool.net/#current/wind/isobaric/700hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
         />
       </Accordion>
-      <Accordion expand title="Mid Level Winds (5.5–6 km Altitude)">
+      <Accordion expand title="Mid level winds at 5.5 to 6 km altitude">
         <MapFrame
-          title="Mid level winds at 500 hPa"
+          title="Mid level winds at 500 hectopascals"
           src="https://earth.nullschool.net/#current/wind/isobaric/500hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
         />
       </Accordion>
     </Box>
 
-    <Accordion expand={false} title="Dry Air (Tropical Tidbits)">
+    <Accordion expand={false} title="Dry air from Tropical Tidbits">
       <Box
         sx={{
           display: 'flex',
@@ -86,7 +86,7 @@ const WindandHumidity = () => (
         <ExternalImage
           href="https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=india&pkg=midRH"
           src="/tropical-tit.png"
-          alt="Tropical Tidbits mid-level relative humidity"
+          alt="Tropical Tidbits mid-level relative humidity map"
           maxWidth={320}
         />
         <Box sx={{ width: '100%' }}>

@@ -1,42 +1,42 @@
 const items = [
   {
     color: 'black',
-    title: '⚫',
-    description: 'Current position (big black dot)',
+    title: 'Black dot',
+    description: 'Current MJO position.',
   },
   {
     color: 'green',
-    title: '🟢',
-    description: 'Forecast (green line + small dots)',
+    title: 'Green line',
+    description: 'Forecast MJO track with small dots.',
   },
 ];
 const items1 = [
   {
     color: 'blue',
     title: 'Convection',
-    description: 'Enhanced rainfall',
+    description: 'Enhanced rainfall.',
   },
   {
     color: 'orange',
-    title: 'Supression',
-    description: 'Weak rainfall',
+    title: 'Suppression',
+    description: 'Weak rainfall.',
   },
 ];
 const items2 = [
   {
     color: 'orange',
-    title: '🟠 El Niño',
-    description: 'Warm anomaly → weak rainfall',
+    title: 'El Niño',
+    description: 'Warm ocean anomaly brings weak rainfall.',
   },
   {
     color: 'blue',
-    title: '🔵 La Niña',
-    description: 'Cool anomaly → enhanced rainfall',
+    title: 'La Niña',
+    description: 'Cool ocean anomaly brings enhanced rainfall.',
   },
   {
     color: 'grey',
-    title: '⚪ Flat / near-zero',
-    description: 'Neutral → normal rainfall',
+    title: 'Neutral line',
+    description: 'Temperatures near average bring normal rainfall.',
   },
 ];
 

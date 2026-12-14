@@ -54,7 +54,7 @@ const Header = () => (
               animation: 'pulseDot 1.8s ease-in-out infinite',
             }}
           />
-          LIVE
+          Live
         </Stack>
       </Toolbar>
     </Container>

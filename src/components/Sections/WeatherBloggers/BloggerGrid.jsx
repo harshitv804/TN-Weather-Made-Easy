@@ -111,7 +111,7 @@ const BloggerGrid = () => (
                 {blogger.name}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Follow on X
+                Follow this account on X.
               </Typography>
             </Box>
             <Box

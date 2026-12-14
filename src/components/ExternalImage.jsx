@@ -5,7 +5,7 @@ const ExternalImage = ({
   href,
   src,
   alt,
-  caption = 'Click the image to open',
+  caption = 'Click the image to open it in a new tab.',
   maxWidth = 300,
 }) => (
   <Box sx={{ textAlign: 'center' }}>

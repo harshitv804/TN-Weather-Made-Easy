@@ -10,7 +10,7 @@ import LinkCard from '../../LinkCard.jsx';
 const RADARS = [
   {
     title: 'Windy',
-    description: 'Satellite & wind overlay',
+    description: 'Satellite and wind overlay',
     href: 'https://www.windy.com/-Satellite-satellite?satellite,11.559,79.565,8',
     logo: '/windy-logo.png',
     tone: 'primary',
@@ -31,7 +31,7 @@ const RADARS = [
   },
   {
     title: 'Zoom Earth',
-    description: 'Live satellite & wind',
+    description: 'Live satellite and wind map',
     href: 'https://zoom.earth/maps/satellite/#view=10.72416,78.30461,8z/overlays=wind',
     logo: '/zoom-earth.png',
     tone: 'neutral',
@@ -61,7 +61,7 @@ const ThirdPartyRadar = () => (
         <RadarRoundedIcon sx={{ fontSize: 20 }} />
       </Box>
       <Typography variant="h3" component="h3">
-        3rd Party Radars (Tamil Nadu)
+        Third-party radars for Tamil Nadu
       </Typography>
     </Stack>
 
@@ -118,22 +118,21 @@ const ThirdPartyRadar = () => (
           </Box>
           <Box>
             <Typography variant="h3" component="h3">
-              RainViewer Live Radar
+              RainViewer live radar
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Interactive precipitation map over Tamil Nadu
+              Interactive rain map of Tamil Nadu
             </Typography>
           </Box>
         </Stack>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Chip
             size="small"
-            label="LIVE"
+            label="Live"
             sx={{
               bgcolor: 'rgba(20, 108, 46, 0.10)',
               color: 'success.main',
               borderColor: 'rgba(20, 108, 46, 0.35)',
-              letterSpacing: '0.05em',
               fontSize: 11,
             }}
           />
@@ -163,7 +162,7 @@ const ThirdPartyRadar = () => (
       </Stack>
       <Box
         component="iframe"
-        title="RainViewer live radar map"
+        title="RainViewer live radar map for Tamil Nadu"
         src="https://www.rainviewer.com/map.html?loc=11.2554,79.7835,7.021033032428457&oC=true&oCS=1&oF=1&c=9&o=83&lm=1&layer=radar&sm=1&sn=1&ts=2"
         loading="lazy"
         allowFullScreen

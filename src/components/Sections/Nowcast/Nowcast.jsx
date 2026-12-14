@@ -3,7 +3,7 @@ import ImdRadar from './ImdRadar.jsx';
 import ThirdPartyRadar from './ThirdPartyRadar.jsx';
 
 const Nowcast = () => (
-  <SectionCard title="Nowcast (Real-Time 🕒)">
+  <SectionCard title="Real-time nowcast">
     <ImdRadar />
     <ThirdPartyRadar />
   </SectionCard>

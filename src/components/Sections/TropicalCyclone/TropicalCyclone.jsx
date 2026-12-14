@@ -11,21 +11,21 @@ import EasterlyEnsemble from './EasterlyEnsemble.jsx';
 const TRACKING_LINKS = [
   {
     title: 'Weather Nerds',
-    description: 'TC guidance',
+    description: 'Tropical cyclone guidance',
     href: 'https://www.weathernerds.org/tc_guidance/',
     logo: '/tropical-tit.png',
     tone: 'primary',
   },
   {
-    title: 'JTWC',
-    description: 'Joint Typhoon Warning Center',
+    title: 'Joint Typhoon Warning Center',
+    description: 'Typhoon warnings and tracking',
     href: 'https://www.metoc.navy.mil/jtwc/jtwc.html',
     logo: '/jtwc.png',
     tone: 'secondary',
   },
   {
-    title: 'Wind Shear (Tropical Tidbits)',
-    description: 'GFS wind shear',
+    title: 'Tropical Tidbits wind shear',
+    description: 'Global Forecast System wind shear',
     href: 'https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=india&pkg=shear',
     logo: '/jtwc.png',
     tone: 'tertiary',
@@ -33,20 +33,20 @@ const TRACKING_LINKS = [
 ];
 
 const TropicalCyclone = () => (
-  <SectionCard title="Tropical Cyclone 🌀">
+  <SectionCard title="Tropical cyclone">
     <InfoBox>
       <Typography variant="subtitle2" sx={{ mb: 1 }}>
-        Quick info
+        Quick summary
       </Typography>
       <InfoPoints
         columns={2}
         items={[
-          'ECMWF Ensemble → best for mid-range',
-          'GFS → best for short-term',
-          'Dots + path = strike chance & intensification',
-          'High wind shear weakens a low pressure',
-          'Nowcast + wind convergence = real-time updates',
-          'Use forecast for precaution only',
+          'The ECMWF ensemble works best for mid-range forecasts.',
+          'The Global Forecast System works best for short-term forecasts.',
+          'Colored dots and the path show strike probability and intensification.',
+          'High wind shear weakens a low pressure system.',
+          'Use nowcasts and wind convergence for real-time updates.',
+          'Use forecasts for precaution only.',
         ]}
       />
     </InfoBox>
@@ -58,19 +58,20 @@ const TropicalCyclone = () => (
         gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
       }}
     >
-      <Accordion expand title="ECMWF (Cyclone Ensemble)">
+      <Accordion expand title="ECMWF cyclone ensemble">
         <Stack spacing={1.5}>
           <Typography variant="body2" color="text.secondary">
-            Colored dots + path = strike probability &amp; intensification.
+            Colored dots and the path show strike probability and
+            intensification.
           </Typography>
           <EasterlyEnsemble />
         </Stack>
       </Accordion>
 
-      <Accordion expand title="Forecast (GFS Model)">
+      <Accordion expand title="Global Forecast System model forecast">
         <Box
           component="iframe"
-          title="Windy GFS cyclone forecast"
+          title="Windy cyclone forecast from the Global Forecast System model"
           src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=km/h&zoom=6&overlay=clouds&product=gfs&level=surface&lat=11.269&lon=82.561&message=true"
           loading="lazy"
           sx={{
@@ -84,7 +85,10 @@ const TropicalCyclone = () => (
         />
       </Accordion>
 
-      <Accordion expand title="Cyclone Tracking (Weather Nerds, JTWC)">
+      <Accordion
+        expand
+        title="Cyclone tracking from Weather Nerds and the Joint Typhoon Warning Center"
+      >
         <Stack spacing={1.5}>
           {TRACKING_LINKS.map((link) => (
             <LinkCard key={link.title} {...link} />

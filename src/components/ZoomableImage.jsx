@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 const ZoomableImage = ({
   src,
   alt,
-  caption = 'Click the image to view',
+  caption = 'Click the image to view it larger.',
   maxWidth = 520,
   onError,
   sx,

@@ -11,18 +11,18 @@ const Forecast = () => {
   const isDesktop = useMediaQuery('(min-width: 900px)');
 
   return (
-    <SectionCard title="Rain 🌧️ Forecast 🔮">
+    <SectionCard title="Rain forecast">
       <InfoBox>
         <Typography variant="subtitle2" sx={{ mb: 1 }}>
-          Quick info
+          Quick summary
         </Typography>
         <InfoPoints
           columns={2}
           items={[
-            'ECMWF → best for mid-range',
-            'GFS → best for short-term',
-            'More models on Tropical Tidbits',
-            'Use forecast for precaution, Nowcast for real-time rain',
+            'The European Centre for Medium-Range Weather Forecasts model works best for mid-range forecasts.',
+            'The Global Forecast System model works best for short-term forecasts.',
+            'Tropical Tidbits has more forecast models.',
+            'Use forecasts for precaution and nowcasts for real-time rain.',
           ]}
         />
       </InfoBox>
@@ -34,10 +34,10 @@ const Forecast = () => {
           gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
         }}
       >
-        <Accordion expand title="Forecast (ECMWF Model)">
+        <Accordion expand title="ECMWF model forecast">
           <Box
             component="iframe"
-            title="Windy ECMWF forecast"
+            title="Windy forecast from the European Centre for Medium-Range Weather Forecasts model"
             src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=km/h&zoom=6&overlay=clouds&product=ecmwf&level=surface&lat=11.269&lon=82.561&message=true"
             loading="lazy"
             sx={{
@@ -51,7 +51,7 @@ const Forecast = () => {
           />
         </Accordion>
 
-        <Accordion expand title="Ensemble Forecast">
+        <Accordion expand title="Ensemble forecast">
           <Box
             sx={{
               display: 'flex',
@@ -63,16 +63,16 @@ const Forecast = () => {
             <ExternalImage
               href="https://meteologix.com/in/forecast/ensemble"
               src="/mx-logo.png"
-              alt="Meteologix ensemble forecast"
+              alt="Meteologix ensemble forecast logo"
               maxWidth={320}
             />
             <Typography variant="body2" color="text.secondary">
-              Pick your city for temperature &amp; rain forecast.
+              Pick your city to see the temperature and rain forecast.
             </Typography>
           </Box>
         </Accordion>
 
-        <Accordion expand={isDesktop} title="Forecast (Tropical Tidbits)">
+        <Accordion expand={isDesktop} title="Tropical Tidbits forecast">
           <Box
             sx={{
               display: 'flex',
@@ -84,7 +84,7 @@ const Forecast = () => {
             <ExternalImage
               href="https://www.tropicaltidbits.com/analysis/models/?model=ecmwf&region=india&pkg=mslp_pcpn"
               src="/tropical-tit.png"
-              alt="Tropical Tidbits ECMWF forecast"
+              alt="Tropical Tidbits ECMWF forecast map"
               maxWidth={320}
             />
             <Typography variant="body2" color="text.secondary">

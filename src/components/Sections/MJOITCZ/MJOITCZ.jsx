@@ -9,18 +9,18 @@ import ZoomableImage from '../../ZoomableImage.jsx';
 import { items, items1, items2 } from './mjoConstants.js';
 
 const MjoItcz = () => (
-  <SectionCard title="MJO 🔄 and El Niño ☀️ La Niña 🌧️">
+  <SectionCard title="MJO, El Niño and La Niña">
     <InfoBox>
       <Typography variant="subtitle2" sx={{ mb: 1 }}>
-        MJO in short
+        MJO summary
       </Typography>
       <InfoPoints
         columns={2}
         items={[
-          'MJO = slow wave of stormy / calm weather near equator',
-          'MJO nearby → more rain & storms',
-          'MJO away → drier weather',
-          'Convection → rainy; suppression → dry',
+          'The Madden-Julian Oscillation is a slow-moving wave of stormy and calm weather near the equator.',
+          'When the MJO is nearby, rain and storms become more likely.',
+          'When the MJO moves away, the weather tends to get drier.',
+          'Convection brings rain, and suppression brings dry weather.',
         ]}
       />
     </InfoBox>
@@ -32,50 +32,50 @@ const MjoItcz = () => (
         gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
       }}
     >
-      <Accordion expand title="Forecasted Supression & Convection in MJO">
+      <Accordion expand title="Forecast suppression and convection in the MJO">
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          Watch convection move toward the Indian Basin.
+          Watch convection move toward the Indian Ocean basin.
         </Typography>
         <LegendList items={items1} />
         <Box sx={{ mt: 2 }}>
           <ZoomableImage
             src="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/spatial_olrmap_CA_full.gif"
-            alt="MJO outgoing longwave radiation forecast"
+            alt="MJO outgoing longwave radiation forecast map"
             maxWidth={640}
           />
         </Box>
       </Accordion>
 
-      <Accordion expand title="Current and Forecasted MJO">
+      <Accordion expand title="Current and forecasted MJO">
         <LegendList items={items} />
         <Box sx={{ my: 1.5 }}>
           <InfoPoints
             items={[
-              'Tamil Nadu rains more in Phase 2, 3 & 4 (strong MJO)',
-              'Strong MJO = near center; weak = far from center',
+              'Tamil Nadu gets more rain in phases 2, 3 and 4 when the MJO is strong.',
+              'A strong MJO sits near the center of the image, and a weak MJO sits farther away.',
             ]}
           />
         </Box>
         <ZoomableImage
           src="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/ensplume_full.gif"
-          alt="MJO ensemble plume forecast"
+          alt="MJO ensemble plume forecast graph"
           maxWidth={640}
         />
       </Accordion>
 
-      <Accordion expand title="El Niño and La Niña Effect">
+      <Accordion expand title="El Niño and La Niña effect">
         <LegendList items={items2} />
         <Box sx={{ my: 1.5 }}>
           <InfoPoints
             items={[
-              'ENSO cycle starts in the tropical Pacific',
-              'El Niño / La Niña shift weather worldwide, including India',
+              'The El Niño-Southern Oscillation cycle starts in the tropical Pacific Ocean.',
+              'El Niño and La Niña affect weather worldwide, including India.',
             ]}
           />
         </Box>
         <ZoomableImage
           src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/ssta_c.gif"
-          alt="ENSO sea surface temperature anomaly"
+          alt="El Niño-Southern Oscillation sea surface temperature anomaly map"
           maxWidth={640}
         />
       </Accordion>
