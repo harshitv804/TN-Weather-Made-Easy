@@ -4,7 +4,10 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 const Footer = () => (
-  <Box component="footer" sx={{ py: 3 }}>
+  <Box
+    component="footer"
+    sx={{ py: 3, mt: 2, borderTop: '1px solid', borderColor: 'divider' }}
+  >
     <Container maxWidth="lg">
       <Typography variant="body2" color="text.secondary" align="center">
         &copy; {new Date().getFullYear()} Maintained by{' '}
@@ -12,8 +15,6 @@ const Footer = () => (
           href="https://github.com/harshitv804"
           target="_blank"
           rel="noopener noreferrer"
-          underline="hover"
-          color="primary"
         >
           Harshit V
         </Link>{' '}

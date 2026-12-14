@@ -38,9 +38,9 @@ const Forecast = () => {
               display: 'block',
               width: '100%',
               height: { xs: 300, sm: 360, md: 400 },
-              border: 0,
-              borderRadius: 2,
-              bgcolor: 'action.hover',
+              border: '1.5px solid #44474F',
+              borderRadius: '20px',
+              bgcolor: '#272B33',
             }}
           />
         </Accordion>

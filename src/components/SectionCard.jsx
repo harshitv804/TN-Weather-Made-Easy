@@ -6,7 +6,11 @@ const SectionCard = ({ title, children }) => (
   <Paper
     component="section"
     variant="outlined"
-    sx={{ p: { xs: 2.5, sm: 3, md: 3.5 }, borderRadius: '28px' }}
+    sx={{
+      p: { xs: 2.5, sm: 3, md: 3.5 },
+      borderRadius: '28px',
+      animation: 'riseIn 420ms cubic-bezier(0.2, 0, 0, 1) both',
+    }}
   >
     <Typography
       variant="h2"
@@ -16,7 +20,7 @@ const SectionCard = ({ title, children }) => (
     >
       {title}
     </Typography>
-    <Stack spacing={2}>{children}</Stack>
+    <Stack spacing={2.5}>{children}</Stack>
   </Paper>
 );
 

@@ -14,7 +14,21 @@ const ExternalImage = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      sx={{ display: 'inline-block' }}
+      sx={{
+        display: 'inline-block',
+        p: 1,
+        borderRadius: '20px',
+        bgcolor: '#F7F9FF',
+        border: '1.5px solid #44474F',
+        transition:
+          'border-color 160ms, transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms',
+        '&:hover': {
+          borderColor: 'primary.main',
+          transform: 'translateY(-2px)',
+          boxShadow: '0 12px 28px rgba(0, 0, 0, 0.4)',
+        },
+        '&:active': { transform: 'scale(0.98)' },
+      }}
     >
       <Box
         component="img"
@@ -26,10 +40,7 @@ const ExternalImage = ({
           width: '100%',
           maxWidth,
           height: 'auto',
-          borderRadius: 2,
-          border: '2px solid transparent',
-          transition: 'border-color 120ms',
-          '&:hover': { borderColor: 'primary.main' },
+          borderRadius: '14px',
         }}
       />
     </Box>

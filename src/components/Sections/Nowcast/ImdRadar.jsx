@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
+import RadarRoundedIcon from '@mui/icons-material/RadarRounded';
+import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import Box from '@mui/material/Box';
-import MenuItem from '@mui/material/MenuItem';
-import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Accordion from '../../Accordion/Accordion.jsx';
@@ -59,6 +64,7 @@ const ImdRadar = () => {
   const isDesktop = useMediaQuery('(min-width: 900px)');
   const [selectedLoc, setSelectedLoc] = useState('Chennai');
   const [refreshTick, setRefreshTick] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     const intervalId = setInterval(
@@ -68,22 +74,95 @@ const ImdRadar = () => {
     return () => clearInterval(intervalId);
   }, []);
 
+  useEffect(() => {
+    if (!refreshing) return undefined;
+    const timeoutId = setTimeout(() => setRefreshing(false), 700);
+    return () => clearTimeout(timeoutId);
+  }, [refreshing]);
+
+  const handleRefresh = () => {
+    setRefreshTick((tick) => tick + 1);
+    setRefreshing(true);
+  };
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <TextField
-        select
-        size="small"
-        label="IMD Radar Location"
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1.5}
+        sx={{
+          alignItems: { xs: 'stretch', sm: 'center' },
+          justifyContent: 'space-between',
+        }}
+      >
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+          <Box
+            aria-hidden
+            sx={{
+              width: 34,
+              height: 34,
+              borderRadius: '12px',
+              bgcolor: 'rgba(173, 198, 255, 0.14)',
+              color: 'primary.main',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <RadarRoundedIcon sx={{ fontSize: 20 }} />
+          </Box>
+          <Typography variant="h3" component="h3">
+            IMD Radar
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          <Chip
+            size="small"
+            label="Auto · 10 min"
+            sx={{
+              bgcolor: 'rgba(109, 213, 140, 0.10)',
+              color: 'success.main',
+              borderColor: 'rgba(109, 213, 140, 0.35)',
+            }}
+          />
+          <Button
+            size="small"
+            variant="outlined"
+            onClick={handleRefresh}
+            startIcon={
+              <RefreshRoundedIcon
+                sx={{
+                  fontSize: 17,
+                  ...(refreshing && { animation: 'spin 700ms linear infinite' }),
+                }}
+              />
+            }
+            sx={{
+              borderColor: 'rgba(173, 198, 255, 0.45)',
+              color: 'primary.main',
+              '&:hover': {
+                borderColor: 'primary.main',
+                bgcolor: 'rgba(173, 198, 255, 0.08)',
+              },
+            }}
+          >
+            Refresh
+          </Button>
+        </Stack>
+      </Stack>
+
+      <ToggleButtonGroup
         value={selectedLoc}
-        onChange={(event) => setSelectedLoc(event.target.value)}
-        sx={{ maxWidth: 360 }}
+        exclusive
+        onChange={(event, value) => value && setSelectedLoc(value)}
+        aria-label="IMD radar location"
       >
         {LOCATIONS.map((location) => (
-          <MenuItem key={location} value={location}>
+          <ToggleButton key={location} value={location} aria-label={location}>
             {location}
-          </MenuItem>
+          </ToggleButton>
         ))}
-      </TextField>
+      </ToggleButtonGroup>
 
       <InfoBox>
         <Typography variant="body2" sx={{ mb: 1.5 }}>
@@ -94,9 +173,11 @@ const ImdRadar = () => {
           into the movement of cloud formations and potential weather changes in
           the region.
         </Typography>
-        <Typography variant="subtitle2">Rain Clouds</Typography>
+        <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
+          Rain Clouds
+        </Typography>
         <LegendList items={RAIN_LEGEND} />
-        <Typography variant="subtitle2" sx={{ mt: 1.5 }}>
+        <Typography variant="subtitle2" sx={{ mt: 1.5, mb: 0.75 }}>
           Wind Direction
         </Typography>
         <Typography variant="body2" sx={{ my: 1 }}>
@@ -115,11 +196,7 @@ const ImdRadar = () => {
         }}
       >
         {RADAR_URLS[selectedLoc].map((radar) => (
-          <Accordion
-            key={radar.range}
-            title={radar.range}
-            expand={isDesktop}
-          >
+          <Accordion key={radar.range} title={radar.range} expand={isDesktop}>
             <ZoomableImage
               key={`${selectedLoc}-${refreshTick}-${radar.range}`}
               src={radar.url}

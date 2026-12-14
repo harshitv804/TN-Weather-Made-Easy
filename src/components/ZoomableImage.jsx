@@ -29,11 +29,16 @@ const ZoomableImage = ({
             maxWidth,
             height: 'auto',
             mx: 'auto',
-            borderRadius: 2,
-            border: '2px solid transparent',
+            borderRadius: '20px',
+            bgcolor: '#FFFFFF',
+            border: '1.5px solid #44474F',
             cursor: 'zoom-in',
-            transition: 'border-color 120ms',
-            '&:hover': { borderColor: 'primary.main' },
+            transition:
+              'border-color 160ms, transform 160ms cubic-bezier(0.2, 0, 0, 1)',
+            '&:hover': {
+              borderColor: 'primary.main',
+              transform: 'scale(1.01)',
+            },
           },
           ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
         ]}

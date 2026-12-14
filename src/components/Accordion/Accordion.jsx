@@ -7,6 +7,15 @@ import Typography from '@mui/material/Typography';
 const Accordion = ({ title, children, expand = false, sx }) => (
   <MuiAccordion
     defaultExpanded={expand}
+    slotProps={{
+      transition: {
+        timeout: { enter: 320, exit: 220 },
+        easing: {
+          enter: 'cubic-bezier(0.2, 0, 0, 1)',
+          exit: 'cubic-bezier(0.4, 0, 1, 1)',
+        },
+      },
+    }}
     sx={[
       { alignSelf: 'flex-start' },
       ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),

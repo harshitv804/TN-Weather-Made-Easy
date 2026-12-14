@@ -1,3 +1,4 @@
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
@@ -82,9 +83,9 @@ const BloggerGrid = () => (
           href={blogger.link}
           target="_blank"
           rel="noopener noreferrer"
-          sx={{ p: 1.5, height: '100%' }}
+          sx={{ p: 1.75, height: '100%' }}
         >
-          <Stack direction="row" spacing={1.5} alignItems="center">
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
             <Box
               component="img"
               src={blogger.img}
@@ -100,16 +101,34 @@ const BloggerGrid = () => (
                 borderRadius: '50%',
                 objectFit: 'cover',
                 flexShrink: 0,
-                bgcolor: 'action.hover',
+                bgcolor: '#272B33',
+                border: '2px solid',
+                borderColor: 'rgba(173, 198, 255, 0.55)',
               }}
             />
-            <Box sx={{ minWidth: 0 }}>
+            <Box sx={{ minWidth: 0, flexGrow: 1 }}>
               <Typography variant="subtitle2" noWrap>
                 {blogger.name}
               </Typography>
               <Typography variant="caption" color="text.secondary">
                 Follow on X
               </Typography>
+            </Box>
+            <Box
+              aria-hidden
+              sx={{
+                width: 28,
+                height: 28,
+                borderRadius: '50%',
+                bgcolor: 'rgba(173, 198, 255, 0.12)',
+                color: 'primary.main',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
             </Box>
           </Stack>
         </CardActionArea>
