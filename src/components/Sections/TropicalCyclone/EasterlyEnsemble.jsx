@@ -59,7 +59,7 @@ const EasterlyEnsemble = () => {
     <ZoomableImage
       key={src}
       src={src}
-      alt="Easterly Wave NIO typhoon ensemble"
+      alt="Easterly Wave North Indian Ocean typhoon ensemble"
       maxWidth={640}
       onError={handleError}
     />

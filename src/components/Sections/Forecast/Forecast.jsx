@@ -34,7 +34,7 @@ const Forecast = () => {
           gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
         }}
       >
-        <Accordion expand title="ECMWF model forecast">
+        <Accordion expand title="European Centre for Medium-Range Weather Forecasts model forecast">
           <Box
             component="iframe"
             title="Windy forecast from the European Centre for Medium-Range Weather Forecasts model"
@@ -84,7 +84,7 @@ const Forecast = () => {
             <ExternalImage
               href="https://www.tropicaltidbits.com/analysis/models/?model=ecmwf&region=india&pkg=mslp_pcpn"
               src="/tropical-tit.png"
-              alt="Tropical Tidbits ECMWF forecast map"
+              alt="Tropical Tidbits European Centre for Medium-Range Weather Forecasts model map"
               maxWidth={320}
             />
             <Typography variant="body2" color="text.secondary">

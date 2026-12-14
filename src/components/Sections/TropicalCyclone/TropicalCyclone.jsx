@@ -58,7 +58,7 @@ const TropicalCyclone = () => (
         gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
       }}
     >
-      <Accordion expand title="ECMWF cyclone ensemble">
+      <Accordion expand title="European Centre for Medium-Range Weather Forecasts cyclone ensemble">
         <Stack spacing={1.5}>
           <Typography variant="body2" color="text.secondary">
             Colored dots and the path show strike probability and

@@ -177,7 +177,7 @@ const ImdRadar = () => {
         value={selectedLoc}
         exclusive
         onChange={(event, value) => handleSelectLocation(value)}
-        aria-label="IMD radar location"
+        aria-label="India Meteorological Department radar location"
       >
         {LOCATIONS.map((location) => (
           <ToggleButton key={location} value={location} aria-label={location}>

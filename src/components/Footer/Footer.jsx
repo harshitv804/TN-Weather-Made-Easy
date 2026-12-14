@@ -18,7 +18,7 @@ const Footer = () => (
         >
           Harshit V
         </Link>{' '}
-        x AI
+        and AI.
       </Typography>
     </Container>
   </Box>

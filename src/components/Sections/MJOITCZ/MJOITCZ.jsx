@@ -9,10 +9,10 @@ import ZoomableImage from '../../ZoomableImage.jsx';
 import { items, items1, items2 } from './mjoConstants.js';
 
 const MjoItcz = () => (
-  <SectionCard title="MJO, El Niño and La Niña">
+  <SectionCard title="Madden-Julian Oscillation, El Niño and La Niña">
     <InfoBox>
       <Typography variant="subtitle2" sx={{ mb: 1 }}>
-        MJO summary
+        Madden-Julian Oscillation summary
       </Typography>
       <InfoPoints
         columns={2}
@@ -32,7 +32,7 @@ const MjoItcz = () => (
         gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
       }}
     >
-      <Accordion expand title="Forecast suppression and convection in the MJO">
+      <Accordion expand title="Forecast suppression and convection in the Madden-Julian Oscillation">
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           Watch convection move toward the Indian Ocean basin.
         </Typography>
@@ -40,25 +40,25 @@ const MjoItcz = () => (
         <Box sx={{ mt: 2 }}>
           <ZoomableImage
             src="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/spatial_olrmap_CA_full.gif"
-            alt="MJO outgoing longwave radiation forecast map"
+            alt="Madden-Julian Oscillation outgoing longwave radiation forecast map"
             maxWidth={640}
           />
         </Box>
       </Accordion>
 
-      <Accordion expand title="Current and forecasted MJO">
+      <Accordion expand title="Current and forecasted Madden-Julian Oscillation">
         <LegendList items={items} />
         <Box sx={{ my: 1.5 }}>
           <InfoPoints
             items={[
-              'Tamil Nadu gets more rain in phases 2, 3 and 4 when the MJO is strong.',
-              'A strong MJO sits near the center of the image, and a weak MJO sits farther away.',
+              'Tamil Nadu gets more rain in phases 2, 3 and 4 when the Madden-Julian Oscillation is strong.',
+              'A strong Madden-Julian Oscillation sits near the center of the image, and a weak one sits farther away.',
             ]}
           />
         </Box>
         <ZoomableImage
           src="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/ensplume_full.gif"
-          alt="MJO ensemble plume forecast graph"
+          alt="Madden-Julian Oscillation ensemble plume forecast graph"
           maxWidth={640}
         />
       </Accordion>

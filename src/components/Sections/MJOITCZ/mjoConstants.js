@@ -2,12 +2,12 @@ const items = [
   {
     color: 'black',
     title: 'Black dot',
-    description: 'Current MJO position.',
+    description: 'Current Madden-Julian Oscillation position.',
   },
   {
     color: 'green',
     title: 'Green line',
-    description: 'Forecast MJO track with small dots.',
+    description: 'Forecast Madden-Julian Oscillation track with small dots.',
   },
 ];
 const items1 = [

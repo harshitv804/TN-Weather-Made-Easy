@@ -52,12 +52,12 @@ const BLOGGERS = [
     link: 'https://twitter.com/chennaisweather',
   },
   {
-    name: 'IMD Kerla (Official)',
+    name: 'India Meteorological Department Kerala',
     img: 'https://pbs.twimg.com/profile_images/1862569351825547265/z5fyUo5l_400x400.jpg',
     link: 'https://twitter.com/imd_trivandrum',
   },
   {
-    name: 'IMD TamilNadu (Official)',
+    name: 'India Meteorological Department Tamil Nadu',
     img: 'https://pbs.twimg.com/profile_images/1862569351825547265/z5fyUo5l_400x400.jpg',
     link: 'https://twitter.com/ChennaiRmc',
   },
