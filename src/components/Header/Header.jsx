@@ -15,7 +15,10 @@ const Header = () => (
       borderColor: 'divider',
     }}
   >
-    <Container maxWidth="lg">
+    <Container
+      maxWidth={false}
+      sx={{ maxWidth: 1320, mx: 'auto', px: { xs: 2, sm: 3, md: 4 } }}
+    >
       <Toolbar
         disableGutters
         sx={{ minHeight: 64, justifyContent: 'space-between' }}

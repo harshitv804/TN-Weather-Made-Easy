@@ -8,7 +8,10 @@ const Footer = () => (
     component="footer"
     sx={{ py: 3, mt: 2, borderTop: '1px solid', borderColor: 'divider' }}
   >
-    <Container maxWidth="lg">
+    <Container
+      maxWidth={false}
+      sx={{ maxWidth: 1320, mx: 'auto', px: { xs: 2, sm: 3, md: 4 } }}
+    >
       <Typography variant="body2" color="text.secondary" align="center">
         &copy; {new Date().getFullYear()} Maintained by{' '}
         <Link

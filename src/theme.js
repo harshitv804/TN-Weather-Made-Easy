@@ -138,8 +138,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           minHeight: 56,
-          paddingLeft: 18,
-          paddingRight: 14,
+          paddingLeft: 20,
+          paddingRight: 16,
           borderRadius: 20,
           transition: 'background-color 150ms',
           '&:hover': { backgroundColor: 'rgba(11, 87, 208, 0.05)' },
@@ -174,7 +174,7 @@ const theme = createTheme({
     },
     MuiAccordionDetails: {
       styleOverrides: {
-        root: { padding: '0 18px 18px' },
+        root: { padding: '0 20px 20px' },
       },
     },
     MuiAlert: {
@@ -191,21 +191,6 @@ const theme = createTheme({
           transition:
             'transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms, border-color 150ms',
           '&:active': { transform: 'scale(0.96)' },
-        },
-        contained: {
-          backgroundColor: primary,
-          color: onPrimary,
-          '&:hover': { backgroundColor: '#0842A0' },
-        },
-      },
-    },
-    MuiIconButton: {
-      styleOverrides: {
-        root: {
-          borderRadius: 999,
-          transition:
-            'transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms',
-          '&:active': { transform: 'scale(0.9)' },
         },
       },
     },
@@ -271,24 +256,6 @@ const theme = createTheme({
             '&:hover': { backgroundColor: '#0842A0' },
           },
         },
-      },
-    },
-    MuiOutlinedInput: {
-      styleOverrides: {
-        root: {
-          borderRadius: 16,
-          backgroundColor: surface,
-          '& .MuiOutlinedInput-notchedOutline': { borderColor: outlineVariant },
-          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: outline },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: primary,
-          },
-        },
-      },
-    },
-    MuiInputLabel: {
-      styleOverrides: {
-        root: { '&.Mui-focused': { color: primary } },
       },
     },
     MuiLink: {

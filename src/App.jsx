@@ -13,8 +13,17 @@ function App() {
   return (
     <>
       <Header />
-      <Container component="main" maxWidth="lg" sx={{ py: { xs: 2, md: 3 } }}>
-        <Stack spacing={{ xs: 2, md: 3 }}>
+      <Container
+        component="main"
+        maxWidth={false}
+        sx={{
+          maxWidth: 1320,
+          mx: 'auto',
+          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 2.5, md: 4 },
+        }}
+      >
+        <Stack spacing={{ xs: 2.5, md: 3.5 }}>
           <Nowcast />
           <WindandHumidity />
           <WeatherBloggers />

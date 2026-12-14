@@ -4,7 +4,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Typography from '@mui/material/Typography';
 
-const Accordion = ({ title, children, expand = false, sx }) => (
+const Accordion = ({ title, children, expand = false }) => (
   <MuiAccordion
     defaultExpanded={expand}
     slotProps={{
@@ -16,10 +16,7 @@ const Accordion = ({ title, children, expand = false, sx }) => (
         },
       },
     }}
-    sx={[
-      { alignSelf: 'flex-start' },
-      ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
-    ]}
+    sx={{ alignSelf: 'flex-start', width: '100%' }}
   >
     <AccordionSummary expandIcon={<ExpandMoreIcon fontSize="small" />}>
       <Typography variant="subtitle1" component="h3">

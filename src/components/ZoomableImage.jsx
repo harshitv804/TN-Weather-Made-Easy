@@ -9,7 +9,6 @@ const ZoomableImage = ({
   caption = 'Click the image to view it larger.',
   maxWidth = 520,
   onError,
-  sx,
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -22,27 +21,24 @@ const ZoomableImage = ({
         loading="lazy"
         onClick={() => setOpen(true)}
         onError={onError}
-        sx={[
-          {
-            display: 'block',
-            width: '100%',
-            maxWidth,
-            height: 'auto',
-            mx: 'auto',
-            borderRadius: '20px',
-            bgcolor: '#FFFFFF',
-            border: '1.5px solid #AEB3BD',
-            cursor: 'zoom-in',
-            transition:
-              'border-color 160ms, transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms',
-            '&:hover': {
-              borderColor: 'primary.main',
-              transform: 'scale(1.01)',
-              boxShadow: '0 12px 26px rgba(11, 87, 208, 0.16)',
-            },
+        sx={{
+          display: 'block',
+          width: '100%',
+          maxWidth,
+          height: 'auto',
+          mx: 'auto',
+          borderRadius: '20px',
+          bgcolor: '#FFFFFF',
+          border: '1.5px solid #AEB3BD',
+          cursor: 'zoom-in',
+          transition:
+            'border-color 160ms, transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms',
+          '&:hover': {
+            borderColor: 'primary.main',
+            transform: 'scale(1.01)',
+            boxShadow: '0 12px 26px rgba(11, 87, 208, 0.16)',
           },
-          ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
-        ]}
+        }}
       />
       {caption && (
         <Typography
