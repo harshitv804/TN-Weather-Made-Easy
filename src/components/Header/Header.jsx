@@ -9,10 +9,8 @@ const Header = () => (
     color="inherit"
     elevation={0}
     sx={{
-      bgcolor: 'rgba(255, 255, 255, 0.85)',
-      backdropFilter: 'blur(8px)',
-      borderBottom: '1px solid',
-      borderColor: 'divider',
+      bgcolor: 'rgba(247, 249, 255, 0.9)',
+      backdropFilter: 'blur(10px)',
     }}
   >
     <Container maxWidth="lg">

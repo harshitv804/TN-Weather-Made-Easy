@@ -27,8 +27,7 @@ const ExternalImage = ({
           maxWidth,
           height: 'auto',
           borderRadius: 2,
-          border: '1px solid',
-          borderColor: 'divider',
+          border: '2px solid transparent',
           transition: 'border-color 120ms',
           '&:hover': { borderColor: 'primary.main' },
         }}
