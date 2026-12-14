@@ -8,7 +8,7 @@ const Accordion = ({ title, children, expand = false, sx }) => (
   <MuiAccordion
     defaultExpanded={expand}
     sx={[
-      { display: 'flex', flexDirection: 'column', height: '100%' },
+      { alignSelf: 'flex-start' },
       ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
     ]}
   >
@@ -17,7 +17,7 @@ const Accordion = ({ title, children, expand = false, sx }) => (
         {title}
       </Typography>
     </AccordionSummary>
-    <AccordionDetails sx={{ flexGrow: 1 }}>{children}</AccordionDetails>
+    <AccordionDetails>{children}</AccordionDetails>
   </MuiAccordion>
 );
 
