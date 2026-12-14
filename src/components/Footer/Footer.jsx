@@ -1,16 +1,26 @@
-import './Footer.css'
-const getCurrentDate = ()=>new Date().getFullYear();
-const Footer = () => {
-    return (
-      <footer className='footer'>
-        <p className="glass-morph footer-text">
-          &copy; {getCurrentDate()} Maintained by&nbsp;
-           <a href="https://github.com/harshitv804" target="_blank" rel="noopener noreferrer">
-            Harshit V
-          </a>&nbsp;x AI
-        </p>
-      </footer>
-    );
-  };
-  
-  export default Footer;
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+
+const Footer = () => (
+  <Box component="footer" sx={{ py: 3 }}>
+    <Container maxWidth="lg">
+      <Typography variant="body2" color="text.secondary" align="center">
+        &copy; {new Date().getFullYear()} Maintained by{' '}
+        <Link
+          href="https://github.com/harshitv804"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="hover"
+          color="primary"
+        >
+          Harshit V
+        </Link>{' '}
+        x AI
+      </Typography>
+    </Container>
+  </Box>
+);
+
+export default Footer;

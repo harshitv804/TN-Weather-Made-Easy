@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import Box from '@mui/material/Box';
+import Dialog from '@mui/material/Dialog';
+import Typography from '@mui/material/Typography';
+
+const ZoomableImage = ({
+  src,
+  alt,
+  caption = 'Click the image to view',
+  maxWidth = 520,
+  onError,
+  sx,
+}) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Box sx={{ textAlign: 'center' }}>
+      <Box
+        component="img"
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onClick={() => setOpen(true)}
+        onError={onError}
+        sx={[
+          {
+            display: 'block',
+            width: '100%',
+            maxWidth,
+            height: 'auto',
+            mx: 'auto',
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+            cursor: 'zoom-in',
+            transition: 'border-color 120ms',
+            '&:hover': { borderColor: 'primary.main' },
+          },
+          ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
+        ]}
+      />
+      {caption && (
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: 'block', mt: 1 }}
+        >
+          {caption}
+        </Typography>
+      )}
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        maxWidth={false}
+        slotProps={{
+          paper: {
+            sx: {
+              bgcolor: 'transparent',
+              boxShadow: 'none',
+              m: { xs: 1, sm: 2 },
+            },
+          },
+        }}
+      >
+        <Box
+          component="img"
+          src={src}
+          alt={alt}
+          onClick={() => setOpen(false)}
+          sx={{
+            display: 'block',
+            maxWidth: '92vw',
+            maxHeight: '88vh',
+            borderRadius: 2,
+            cursor: 'zoom-out',
+          }}
+        />
+      </Dialog>
+    </Box>
+  );
+};
+
+export default ZoomableImage;

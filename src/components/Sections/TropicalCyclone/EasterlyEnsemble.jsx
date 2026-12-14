@@ -1,82 +1,68 @@
-import { PhotoProvider, PhotoView } from 'react-photo-view';
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
+import Typography from '@mui/material/Typography';
+import ZoomableImage from '../../ZoomableImage.jsx';
+
+const TIMES = ['18', '12', '06', '00'];
+const MAX_DAYS_BACK = 5;
+
+const toApiDate = (daysAgo) => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return date
+    .toLocaleDateString('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    })
+    .replaceAll('-', '');
+};
 
 const EasterlyEnsemble = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [imageUrl, setImageUrl] = useState('');
-  const [imageError, setImageError] = useState(false);
-  const [previousDaysCount, setPreviousDaysCount] = useState(0);
-  const timeStrings = ['18', '12', '06', '00'];
+  const [daysAgo, setDaysAgo] = useState(0);
+  const [timeIndex, setTimeIndex] = useState(0);
 
-  const getCurrentDateInIndia = (daysAgo = 0) => {
-    const options = { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' };
-    const date = new Date();
-    date.setDate(date.getDate() - daysAgo);
-    return date.toLocaleDateString('en-CA', options).replace(/-/g, '');
-  };
+  const urls = useMemo(
+    () =>
+      TIMES.map(
+        (time) =>
+          `https://www.easterlywave.com/media/typhoon/ensemble/${toApiDate(daysAgo)}${time}/nio.png`,
+      ),
+    [daysAgo],
+  );
 
-  const generateImageUrls = () => {
-    const date = getCurrentDateInIndia(previousDaysCount);
-    return timeStrings.map(time => `https://www.easterlywave.com/media/typhoon/ensemble/${date}${time}/nio.png`);
-  };
+  const exhausted = daysAgo > MAX_DAYS_BACK;
+  const src = urls[timeIndex];
 
-  const imageUrls = generateImageUrls();
-
-  const handleImageError = () => {
-    setImageError(true);
-    // Move to the next image if available
-    if (currentIndex < imageUrls.length - 1) {
-      setCurrentIndex(prevIndex => prevIndex + 1);
-    } else {
-      // Try the previous day if all images for the current day failed
-      setPreviousDaysCount(prevCount => prevCount + 1);
-      setCurrentIndex(0); // Reset to the first image for the new date
-      setImageError(false); // Reset error for the new date attempt
+  const handleError = () => {
+    if (timeIndex < urls.length - 1) {
+      setTimeIndex((index) => index + 1);
+      return;
     }
+    if (daysAgo < MAX_DAYS_BACK) {
+      setDaysAgo((days) => days + 1);
+      setTimeIndex(0);
+      return;
+    }
+    setDaysAgo(MAX_DAYS_BACK + 1);
   };
 
-  useEffect(() => {
-    // Set the first image URL initially
-    if (imageUrls.length > 0) {
-      setImageUrl(imageUrls[currentIndex]);
-      setImageError(false);
-    }
-  }, [currentIndex, imageUrls]);
+  if (exhausted) {
+    return (
+      <Typography variant="body2" color="error" align="center">
+        All images failed to load. Try again later.
+      </Typography>
+    );
+  }
 
   return (
-    <div>
-      {imageUrl ? (
-        <PhotoProvider>
-          <p
-            style={{
-              fontSize: '13px',
-              textAlign: 'center',
-              margin: '0px 0px 10px 0px',
-            }}
-          >
-            (Click the Image to View!)
-          </p>
-          <PhotoView src={imageUrl}>
-            <img
-              src={imageUrl}
-              className="clickable-image"
-              alt="Typhoon Ensemble"
-              onError={handleImageError}
-              style={{ display: imageError && currentIndex < imageUrls.length ? 'none' : 'block' }}
-            />
-          </PhotoView>
-        </PhotoProvider>
-      ) : (
-        <p style={{ color: 'red', textAlign: 'center' }}>
-          All images failed to load. Try again later.
-        </p>
-      )}
-      {imageError && currentIndex >= imageUrls.length && (
-        <p style={{ color: 'red', textAlign: 'center' }}>
-          Image not found (404). Trying previous days...
-        </p>
-      )}
-    </div>
+    <ZoomableImage
+      key={src}
+      src={src}
+      alt="Easterly Wave NIO typhoon ensemble"
+      maxWidth={640}
+      onError={handleError}
+    />
   );
 };
 

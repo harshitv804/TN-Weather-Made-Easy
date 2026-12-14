@@ -1,22 +1,24 @@
-import { useState } from "react"
-import './Accordion.css'
+import MuiAccordion from '@mui/material/Accordion';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Typography from '@mui/material/Typography';
 
-const Accordion = ({ title, children, expand }) => {
-    const [isOpen, setIsOpen] = useState(expand);
-  
-    const toggleAccordion = () => {
-      setIsOpen(!isOpen);
-    };
-  
-    return (
-      <div className={isOpen?"accordion-open":"accordion"}>
-        <div className="accordion-header" onClick={toggleAccordion}>
-          <h4>{title}</h4>
-          <span style={{fontSize:'14px'}}>{isOpen ? "➖" : "➕"}</span>
-        </div>
-        {isOpen && <div className="accordion-content">{children}</div>}
-      </div>
-    );
-  };
-  
-  export default Accordion;
+const Accordion = ({ title, children, expand = false, sx }) => (
+  <MuiAccordion
+    defaultExpanded={expand}
+    sx={[
+      { display: 'flex', flexDirection: 'column', height: '100%' },
+      ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
+    ]}
+  >
+    <AccordionSummary expandIcon={<ExpandMoreIcon fontSize="small" />}>
+      <Typography variant="subtitle1" component="h3">
+        {title}
+      </Typography>
+    </AccordionSummary>
+    <AccordionDetails sx={{ flexGrow: 1 }}>{children}</AccordionDetails>
+  </MuiAccordion>
+);
+
+export default Accordion;

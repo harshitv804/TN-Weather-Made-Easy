@@ -1,155 +1,95 @@
-import Accordion from "../../Accordion/Accordion.jsx";
-import { useState, useEffect } from "react";
-const items = [
-  {
-    color: "brown",
-    title: "Brown",
-    description: "Dry Air (Less Chances Rain)",
-  },
-  { color: "cyan", title: "Cyan", description: "Wet Air (More Chances of Rain)" },
-];
-const WindandHumidity = () => {
-  const [isDesktopOrTablet, setIsDesktopOrTablet] = useState(
-    window.matchMedia("(min-width: 768px)").matches
-  );
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktopOrTablet(window.matchMedia("(min-width: 768px)").matches);
-    };
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Accordion from '../../Accordion/Accordion.jsx';
+import ExternalImage from '../../ExternalImage.jsx';
+import InfoBox from '../../InfoBox.jsx';
+import LegendList from '../../LegendList.jsx';
+import SectionCard from '../../SectionCard.jsx';
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-  return (
-    <div className="container">
-      <div className="nowcast-container glass-morph">
-        <h2
-          style={{
-            textAlign: "center",
-            color: "#003366",
-            margin: "0px",
-            marginBottom: "15px",
-          }}
-        >
-          Wind༄ and Dry Air🏜️
-        </h2>
-        <div className="tipbox">
-          <p style={{ margin: "0px", fontSize: "20px", paddingBottom: "10px" }}>
-            ℹ️
-          </p>
-          <p
-            style={{
-              margin: "0px",
-              textAlign: "justify",
-              paddingBottom: "10px",
-            }}
-          >
-            Check for nearby thunderstorms in your area. If a storm is nearby,
-            use this wind map to track cloud movement. Specifically use Low and Low-Mid Level winds. Where two winds
-            meet—known as a convergence zone—the chance of thunderstorms
-            increases. Wind dryness indicates humidity levels: wetter winds mean
-            higher chances of cloud formation, while dry winds suggest a lower
-            likelihood.
-          </p>
-        </div>
-        <div className="wind-accordion-grid">
-          <Accordion expand={true} title={"Low Level Winds (1.5 km Altitude)"}>
-          <p
-                style={{
-                  fontSize: "13px",
-                  textAlign: "center",
-                  margin: "0px 0px 10px 0px",
-                }}
-              >
-                (Click the Map to Open)
-              </p>
-            <iframe
-              width="100%"
-              height="400px"
-              src="https://earth.nullschool.net/#current/wind/isobaric/850hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
-              style={{ borderRadius: "15px", border: "1px solid #ccc" }}
-            ></iframe>
-          </Accordion>
-          <Accordion expand={true} title={"Low-Mid Level Winds (3.0 km Altitude)"}>
-          <p
-                style={{
-                  fontSize: "13px",
-                  textAlign: "center",
-                  margin: "0px 0px 10px 0px",
-                }}
-              >
-                (Click the Map to Open)
-              </p>
-            <iframe
-              width="100%"
-              height="400px"
-              src="https://earth.nullschool.net/#current/wind/isobaric/700hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
-              style={{ borderRadius: "15px", border: "1px solid #ccc" }}
-            ></iframe>
-          </Accordion>
-          <Accordion expand={true} title={"Mid Level Winds (5.5–6 km Altitude)"}>
-          <p
-                style={{
-                  fontSize: "13px",
-                  textAlign: "center",
-                  margin: "0px 0px 10px 0px",
-                }}
-              >
-                (Click the Map to Open)
-              </p>
-            <iframe
-              width="100%"
-              height="400px"
-              src="https://earth.nullschool.net/#current/wind/isobaric/500hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
-              style={{ borderRadius: "15px", border: "1px solid #ccc" }}
-            ></iframe>
-          </Accordion>
-          <Accordion expand={false} title={"Dry Air (Tropical Tidbits)"}>
-            <a
-              href="https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=india&pkg=midRH"
-              target="_blank"
-            >
-              <p
-                style={{
-                  fontSize: "13px",
-                  textAlign: "center",
-                  margin: "0px 0px 10px 0px",
-                }}
-              >
-                (Click the Image to Open)
-              </p>
-              <img
-                className="clickable-image"
-                style={{ width: "250px" }}
-                src={"tropical-tit.png"}
-              />
-            </a>
-            <div>
-                <ul style={{ listStyleType: "none", padding: 0 }}>
-                  {items.map((item, index) => (
-                    <li
-                      key={index}
-                      style={{ marginBottom: "8px", fontSize: "16px" }}
-                    >
-                      <span
-                        style={{
-                          fontWeight: "bold",
-                          color: item.color,
-                          textDecoration: "underline",
-                        }}
-                      >
-                        {item.title}:
-                      </span>
-                      <span> {item.description}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-          </Accordion>
-        </div>
-      </div>
-    </div>
-  );
-};
+const DRY_WET_LEGEND = [
+  { color: 'brown', title: 'Brown', description: 'Dry Air (Less Chances Rain)' },
+  { color: 'cyan', title: 'Cyan', description: 'Wet Air (More Chances of Rain)' },
+];
+
+const MapFrame = ({ title, src }) => (
+  <Box
+    component="iframe"
+    title={title}
+    src={src}
+    loading="lazy"
+    allowFullScreen
+    sx={{
+      display: 'block',
+      width: '100%',
+      height: { xs: 300, sm: 360, md: 400 },
+      border: 0,
+      borderRadius: 2,
+      bgcolor: 'action.hover',
+    }}
+  />
+);
+
+const WindandHumidity = () => (
+  <SectionCard title="Wind ༄ and Dry Air 🏜️">
+    <InfoBox>
+      <Typography variant="body2">
+        Check for nearby thunderstorms in your area. If a storm is nearby, use
+        this wind map to track cloud movement. Specifically use Low and Low-Mid
+        level winds. Where two winds meet—known as a convergence zone—the chance
+        of thunderstorms increases. Wind dryness indicates humidity levels:
+        wetter winds mean higher chances of cloud formation, while dry winds
+        suggest a lower likelihood.
+      </Typography>
+    </InfoBox>
+
+    <Box
+      sx={{
+        display: 'grid',
+        gap: 2,
+        gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+      }}
+    >
+      <Accordion expand title="Low Level Winds (1.5 km Altitude)">
+        <MapFrame
+          title="Low level winds at 850 hPa"
+          src="https://earth.nullschool.net/#current/wind/isobaric/850hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
+        />
+      </Accordion>
+      <Accordion expand title="Low-Mid Level Winds (3.0 km Altitude)">
+        <MapFrame
+          title="Low-mid level winds at 700 hPa"
+          src="https://earth.nullschool.net/#current/wind/isobaric/700hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
+        />
+      </Accordion>
+      <Accordion expand title="Mid Level Winds (5.5–6 km Altitude)">
+        <MapFrame
+          title="Mid level winds at 500 hPa"
+          src="https://earth.nullschool.net/#current/wind/isobaric/500hPa/overlay=relative_humidity/orthographic=-280.05,10.86,3908"
+        />
+      </Accordion>
+    </Box>
+
+    <Accordion expand={false} title="Dry Air (Tropical Tidbits)">
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 2,
+        }}
+      >
+        <ExternalImage
+          href="https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=india&pkg=midRH"
+          src="/tropical-tit.png"
+          alt="Tropical Tidbits mid-level relative humidity"
+          maxWidth={320}
+        />
+        <Box sx={{ width: '100%' }}>
+          <LegendList items={DRY_WET_LEGEND} />
+        </Box>
+      </Box>
+    </Accordion>
+  </SectionCard>
+);
 
 export default WindandHumidity;
