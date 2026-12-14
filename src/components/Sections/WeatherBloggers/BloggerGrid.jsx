@@ -107,7 +107,7 @@ const BloggerGrid = () => (
               }}
             />
             <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-              <Typography variant="subtitle2" noWrap>
+              <Typography variant="subtitle2" sx={{ overflowWrap: 'anywhere' }}>
                 {blogger.name}
               </Typography>
               <Typography variant="caption" color="text.secondary">

@@ -72,11 +72,15 @@ const LinkCard = ({ href, title, description, logo, tone = 'neutral' }) => {
             />
           )}
           <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-            <Typography variant="subtitle2" noWrap>
+            <Typography variant="subtitle2" sx={{ overflowWrap: 'anywhere' }}>
               {title}
             </Typography>
             {description && (
-              <Typography variant="caption" color="text.secondary" noWrap>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ overflowWrap: 'anywhere' }}
+              >
                 {description}
               </Typography>
             )}

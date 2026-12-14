@@ -91,16 +91,16 @@ const ThirdPartyRadar = () => (
       }}
     >
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
         spacing={1.25}
         sx={{
-          alignItems: 'center',
+          alignItems: { xs: 'stretch', sm: 'center' },
           justifyContent: 'space-between',
           mb: 1.5,
           px: 0.5,
         }}
       >
-        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', minWidth: 0 }}>
           <Box
             aria-hidden
             sx={{
@@ -112,11 +112,12 @@ const ThirdPartyRadar = () => (
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              flexShrink: 0,
             }}
           >
             <RadarRoundedIcon sx={{ fontSize: 20 }} />
           </Box>
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <Typography variant="h3" component="h3">
               RainViewer live radar
             </Typography>
@@ -125,7 +126,11 @@ const ThirdPartyRadar = () => (
             </Typography>
           </Box>
         </Stack>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ alignItems: 'center', flexShrink: 0 }}
+        >
           <Chip
             size="small"
             label="Live"

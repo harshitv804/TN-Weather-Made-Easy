@@ -137,7 +137,11 @@ const ImdRadar = () => {
             IMD radar
           </Typography>
         </Stack>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}
+        >
           <Chip
             size="small"
             label="Auto refresh every 10 minutes"

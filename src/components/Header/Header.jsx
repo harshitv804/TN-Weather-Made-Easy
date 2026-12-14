@@ -6,12 +6,11 @@ import Toolbar from '@mui/material/Toolbar';
 
 const Header = () => (
   <AppBar
-    position="sticky"
+    position="static"
     color="inherit"
     elevation={0}
     sx={{
-      bgcolor: 'rgba(247, 249, 255, 0.88)',
-      backdropFilter: 'blur(12px)',
+      bgcolor: 'background.default',
       borderBottom: '1.5px solid',
       borderColor: 'divider',
     }}
@@ -25,7 +24,7 @@ const Header = () => (
           component="img"
           src="/tn-logo.svg"
           alt="TN Weather Made Easy"
-          sx={{ height: 44, width: 'auto' }}
+          sx={{ height: { xs: 38, sm: 44 }, width: 'auto' }}
         />
         <Stack
           direction="row"

@@ -72,6 +72,7 @@ const theme = createTheme({
         body: {
           backgroundColor: '#F7F9FF',
           color: onSurface,
+          overflowX: 'hidden',
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
         },
@@ -146,6 +147,8 @@ const theme = createTheme({
           '&.Mui-focusVisible': { backgroundColor: 'rgba(11, 87, 208, 0.10)' },
           '&.Mui-expanded': { minHeight: 56 },
           '& .MuiAccordionSummary-expandIconWrapper': {
+            flexShrink: 0,
+            marginLeft: 8,
             color: primary,
             backgroundColor: 'rgba(11, 87, 208, 0.10)',
             borderRadius: '50%',
@@ -162,6 +165,7 @@ const theme = createTheme({
           },
         },
         content: {
+          minWidth: 0,
           marginTop: 14,
           marginBottom: 14,
           '&.Mui-expanded': { marginTop: 14, marginBottom: 14 },
