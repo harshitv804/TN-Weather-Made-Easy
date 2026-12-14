@@ -11,18 +11,19 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Accordion from '../../Accordion/Accordion.jsx';
 import InfoBox from '../../InfoBox.jsx';
+import InfoPoints from '../../InfoPoints.jsx';
 import LegendList from '../../LegendList.jsx';
 import ZoomableImage from '../../ZoomableImage.jsx';
 
 const RAIN_LEGEND = [
-  { color: 'blue', title: 'Blue', description: 'Light-Moderate precipitation.' },
-  { color: 'orange', title: 'Orange', description: 'Moderate-Heavy precipitation.' },
-  { color: 'red', title: 'Red', description: 'Heavy-Very Heavy precipitation.' },
+  { color: 'blue', title: 'Blue', description: 'Light–moderate rain' },
+  { color: 'orange', title: 'Orange', description: 'Moderate–heavy rain' },
+  { color: 'red', title: 'Red', description: 'Heavy–very heavy rain' },
 ];
 
 const WIND_LEGEND = [
-  { color: 'blue', title: 'Blue', description: 'Wind moving toward the radar.' },
-  { color: 'orange', title: 'Orange', description: 'Wind moving away from the radar.' },
+  { color: 'blue', title: 'Blue', description: 'Wind toward radar' },
+  { color: 'orange', title: 'Orange', description: 'Wind away from radar' },
 ];
 
 const RADAR_URLS = {
@@ -102,7 +103,7 @@ const ImdRadar = () => {
               width: 34,
               height: 34,
               borderRadius: '12px',
-              bgcolor: 'rgba(173, 198, 255, 0.14)',
+              bgcolor: 'rgba(11, 87, 208, 0.12)',
               color: 'primary.main',
               display: 'flex',
               alignItems: 'center',
@@ -120,9 +121,9 @@ const ImdRadar = () => {
             size="small"
             label="Auto · 10 min"
             sx={{
-              bgcolor: 'rgba(109, 213, 140, 0.10)',
+              bgcolor: 'rgba(20, 108, 46, 0.10)',
               color: 'success.main',
-              borderColor: 'rgba(109, 213, 140, 0.35)',
+              borderColor: 'rgba(20, 108, 46, 0.35)',
             }}
           />
           <Button
@@ -138,11 +139,11 @@ const ImdRadar = () => {
               />
             }
             sx={{
-              borderColor: 'rgba(173, 198, 255, 0.45)',
+              borderColor: 'rgba(11, 87, 208, 0.45)',
               color: 'primary.main',
               '&:hover': {
                 borderColor: 'primary.main',
-                bgcolor: 'rgba(173, 198, 255, 0.08)',
+                bgcolor: 'rgba(11, 87, 208, 0.08)',
               },
             }}
           >
@@ -165,25 +166,22 @@ const ImdRadar = () => {
       </ToggleButtonGroup>
 
       <InfoBox>
-        <Typography variant="body2" sx={{ mb: 1.5 }}>
-          Presented below are the IMD Nowcast radar images, updated with a
-          20-minute delay. Each radar display illustrates the coverage area
-          within a specific radius, allowing for real-time monitoring of weather
-          conditions. Observing the wind flow direction will provide insights
-          into the movement of cloud formations and potential weather changes in
-          the region.
+        <Typography variant="subtitle2" sx={{ mb: 1 }}>
+          How to read
         </Typography>
-        <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
+        <InfoPoints
+          items={[
+            'Updates every 20 minutes',
+            'Each radar shows its coverage radius',
+            'Wind direction shows how clouds move',
+          ]}
+        />
+        <Typography variant="subtitle2" sx={{ mt: 1.5, mb: 0.75 }}>
           Rain Clouds
         </Typography>
         <LegendList items={RAIN_LEGEND} />
         <Typography variant="subtitle2" sx={{ mt: 1.5, mb: 0.75 }}>
           Wind Direction
-        </Typography>
-        <Typography variant="body2" sx={{ my: 1 }}>
-          The Wind direction maps shows the wind movement inside rain-bearing
-          clouds (helps identify cyclones, wind shear, and turbulence). it shows
-          wind speed and direction relative to the radar.
         </Typography>
         <LegendList items={WIND_LEGEND} />
       </InfoBox>

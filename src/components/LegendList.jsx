@@ -14,8 +14,8 @@ const LegendList = ({ items }) => (
           px: 1.5,
           py: 1,
           borderRadius: '14px',
-          bgcolor: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          bgcolor: 'rgba(11, 87, 208, 0.04)',
+          border: '1px solid rgba(11, 87, 208, 0.12)',
           fontSize: 14,
           lineHeight: 1.5,
         }}
@@ -28,7 +28,7 @@ const LegendList = ({ items }) => (
             height: 12,
             borderRadius: '50%',
             bgcolor: item.color,
-            border: '1.5px solid rgba(255, 255, 255, 0.45)',
+            border: '1.5px solid rgba(25, 28, 32, 0.25)',
             flexShrink: 0,
           }}
         />

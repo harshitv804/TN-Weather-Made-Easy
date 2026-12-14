@@ -51,7 +51,7 @@ const ThirdPartyRadar = () => (
           width: 34,
           height: 34,
           borderRadius: '12px',
-          bgcolor: 'rgba(173, 198, 255, 0.14)',
+          bgcolor: 'rgba(11, 87, 208, 0.12)',
           color: 'primary.main',
           display: 'flex',
           alignItems: 'center',
@@ -107,7 +107,7 @@ const ThirdPartyRadar = () => (
               width: 34,
               height: 34,
               borderRadius: '12px',
-              bgcolor: 'rgba(208, 188, 255, 0.16)',
+              bgcolor: 'rgba(103, 80, 164, 0.12)',
               color: 'tertiary.main',
               display: 'flex',
               alignItems: 'center',
@@ -130,9 +130,9 @@ const ThirdPartyRadar = () => (
             size="small"
             label="LIVE"
             sx={{
-              bgcolor: 'rgba(109, 213, 140, 0.12)',
+              bgcolor: 'rgba(20, 108, 46, 0.10)',
               color: 'success.main',
-              borderColor: 'rgba(109, 213, 140, 0.4)',
+              borderColor: 'rgba(20, 108, 46, 0.35)',
               letterSpacing: '0.05em',
               fontSize: 11,
             }}
@@ -151,9 +151,9 @@ const ThirdPartyRadar = () => (
               height: 32,
               borderRadius: '50%',
               color: 'primary.main',
-              bgcolor: 'rgba(173, 198, 255, 0.12)',
+              bgcolor: 'rgba(11, 87, 208, 0.10)',
               transition: 'transform 140ms, background-color 150ms',
-              '&:hover': { bgcolor: 'rgba(173, 198, 255, 0.2)' },
+              '&:hover': { bgcolor: 'rgba(11, 87, 208, 0.18)' },
               '&:active': { transform: 'scale(0.9)' },
             }}
           >

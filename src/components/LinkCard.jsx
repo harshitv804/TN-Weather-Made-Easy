@@ -7,28 +7,28 @@ import Typography from '@mui/material/Typography';
 
 const TONES = {
   primary: {
-    bgcolor: '#123A73',
-    borderColor: 'rgba(173, 198, 255, 0.45)',
-    iconBg: 'rgba(173, 198, 255, 0.18)',
-    iconColor: '#ADC6FF',
+    bgcolor: '#D3E3FD',
+    borderColor: 'rgba(11, 87, 208, 0.35)',
+    iconBg: 'rgba(11, 87, 208, 0.12)',
+    iconColor: '#0B57D0',
   },
   secondary: {
-    bgcolor: '#0E415F',
-    borderColor: 'rgba(159, 203, 255, 0.45)',
-    iconBg: 'rgba(159, 203, 255, 0.18)',
-    iconColor: '#9FCBFF',
+    bgcolor: '#CDE5FF',
+    borderColor: 'rgba(0, 99, 155, 0.35)',
+    iconBg: 'rgba(0, 99, 155, 0.12)',
+    iconColor: '#00639B',
   },
   tertiary: {
-    bgcolor: '#3D2C6B',
-    borderColor: 'rgba(208, 188, 255, 0.45)',
-    iconBg: 'rgba(208, 188, 255, 0.18)',
-    iconColor: '#D0BCFF',
+    bgcolor: '#EADDFF',
+    borderColor: 'rgba(103, 80, 164, 0.35)',
+    iconBg: 'rgba(103, 80, 164, 0.12)',
+    iconColor: '#6750A4',
   },
   neutral: {
-    bgcolor: '#1D2128',
-    borderColor: '#44474F',
-    iconBg: 'rgba(227, 226, 230, 0.10)',
-    iconColor: '#E3E2E6',
+    bgcolor: '#FFFFFF',
+    borderColor: '#AEB3BD',
+    iconBg: 'rgba(25, 28, 32, 0.06)',
+    iconColor: '#191C20',
   },
 };
 
@@ -67,7 +67,7 @@ const LinkCard = ({ href, title, description, logo, tone = 'neutral' }) => {
                 borderRadius: '14px',
                 bgcolor: '#FFFFFF',
                 flexShrink: 0,
-                boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.25)',
+                boxShadow: '0 0 0 1px rgba(25, 28, 32, 0.10)',
               }}
             />
           )}

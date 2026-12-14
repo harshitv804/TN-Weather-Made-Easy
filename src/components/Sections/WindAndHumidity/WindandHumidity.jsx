@@ -3,12 +3,13 @@ import Typography from '@mui/material/Typography';
 import Accordion from '../../Accordion/Accordion.jsx';
 import ExternalImage from '../../ExternalImage.jsx';
 import InfoBox from '../../InfoBox.jsx';
+import InfoPoints from '../../InfoPoints.jsx';
 import LegendList from '../../LegendList.jsx';
 import SectionCard from '../../SectionCard.jsx';
 
 const DRY_WET_LEGEND = [
-  { color: 'brown', title: 'Brown', description: 'Dry Air (Less Chances Rain)' },
-  { color: 'cyan', title: 'Cyan', description: 'Wet Air (More Chances of Rain)' },
+  { color: 'brown', title: 'Brown', description: 'Dry air → less rain' },
+  { color: 'cyan', title: 'Cyan', description: 'Wet air → more rain' },
 ];
 
 const MapFrame = ({ title, src }) => (
@@ -22,9 +23,9 @@ const MapFrame = ({ title, src }) => (
       display: 'block',
       width: '100%',
       height: { xs: 300, sm: 360, md: 400 },
-      border: '1.5px solid #44474F',
+      border: '1.5px solid #AEB3BD',
       borderRadius: '20px',
-      bgcolor: '#272B33',
+      bgcolor: '#EEF2F9',
     }}
   />
 );
@@ -32,14 +33,18 @@ const MapFrame = ({ title, src }) => (
 const WindandHumidity = () => (
   <SectionCard title="Wind ༄ and Dry Air 🏜️">
     <InfoBox>
-      <Typography variant="body2">
-        Check for nearby thunderstorms in your area. If a storm is nearby, use
-        this wind map to track cloud movement. Specifically use Low and Low-Mid
-        level winds. Where two winds meet—known as a convergence zone—the chance
-        of thunderstorms increases. Wind dryness indicates humidity levels:
-        wetter winds mean higher chances of cloud formation, while dry winds
-        suggest a lower likelihood.
+      <Typography variant="subtitle2" sx={{ mb: 1 }}>
+        How to read
       </Typography>
+      <InfoPoints
+        columns={2}
+        items={[
+          'Check for nearby thunderstorms first',
+          'Track cloud movement with Low & Low-Mid winds',
+          'Convergence zone → higher storm chance',
+          'Wet winds → clouds; dry winds → less rain',
+        ]}
+      />
     </InfoBox>
 
     <Box

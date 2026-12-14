@@ -6,10 +6,10 @@ const InfoBox = ({ children }) => (
     variant="filled"
     icon={false}
     sx={{
-      bgcolor: '#0842A0',
-      color: '#D3E3FD',
-      border: '1.5px solid rgba(173, 198, 255, 0.4)',
-      '& .MuiAlert-icon': { color: '#ADC6FF' },
+      bgcolor: '#D3E3FD',
+      color: '#041E49',
+      border: '1.5px solid rgba(11, 87, 208, 0.35)',
+      '& .MuiAlert-icon': { color: '#0B57D0' },
       '& .MuiAlert-message': { textAlign: 'justify', width: '100%' },
     }}
   >

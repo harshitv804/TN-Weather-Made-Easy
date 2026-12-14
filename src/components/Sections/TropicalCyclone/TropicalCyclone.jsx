@@ -3,6 +3,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Accordion from '../../Accordion/Accordion.jsx';
 import InfoBox from '../../InfoBox.jsx';
+import InfoPoints from '../../InfoPoints.jsx';
 import LinkCard from '../../LinkCard.jsx';
 import SectionCard from '../../SectionCard.jsx';
 import EasterlyEnsemble from './EasterlyEnsemble.jsx';
@@ -13,34 +14,41 @@ const TRACKING_LINKS = [
     description: 'TC guidance',
     href: 'https://www.weathernerds.org/tc_guidance/',
     logo: '/tropical-tit.png',
+    tone: 'primary',
   },
   {
     title: 'JTWC',
     description: 'Joint Typhoon Warning Center',
     href: 'https://www.metoc.navy.mil/jtwc/jtwc.html',
     logo: '/jtwc.png',
+    tone: 'secondary',
   },
   {
     title: 'Wind Shear (Tropical Tidbits)',
     description: 'GFS wind shear',
     href: 'https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=india&pkg=shear',
     logo: '/jtwc.png',
+    tone: 'tertiary',
   },
 ];
 
 const TropicalCyclone = () => (
   <SectionCard title="Tropical Cyclone 🌀">
     <InfoBox>
-      <Typography variant="body2">
-        Use the Windy app for Cyclone forecasts with popular models like ECMWF
-        Ensemble (best for mid-range) and GFS (ideal for short-term). For
-        optimal accuracy, rely on Forecast for precaution and Nowcast with wind
-        convergence for real-time updates. Wind shear is when the wind is
-        blowing one way down low, but a different way up high. If the wind shear
-        is high it will affect the Low Pressure from intensifying. The dots with
-        path in the ECMWF Ensemble shows the probability of LowPressure/Cyclone
-        striking and its intensification.
+      <Typography variant="subtitle2" sx={{ mb: 1 }}>
+        Quick info
       </Typography>
+      <InfoPoints
+        columns={2}
+        items={[
+          'ECMWF Ensemble → best for mid-range',
+          'GFS → best for short-term',
+          'Dots + path = strike chance & intensification',
+          'High wind shear weakens a low pressure',
+          'Nowcast + wind convergence = real-time updates',
+          'Use forecast for precaution only',
+        ]}
+      />
     </InfoBox>
 
     <Box
@@ -53,8 +61,7 @@ const TropicalCyclone = () => (
       <Accordion expand title="ECMWF (Cyclone Ensemble)">
         <Stack spacing={1.5}>
           <Typography variant="body2" color="text.secondary">
-            The coloured dots with path in the ECMWF Ensemble shows the
-            probability of LowPressure/Cyclone striking and its intensification.
+            Colored dots + path = strike probability &amp; intensification.
           </Typography>
           <EasterlyEnsemble />
         </Stack>
@@ -70,9 +77,9 @@ const TropicalCyclone = () => (
             display: 'block',
             width: '100%',
             height: { xs: 300, sm: 360, md: 400 },
-            border: '1.5px solid #44474F',
+            border: '1.5px solid #AEB3BD',
             borderRadius: '20px',
-            bgcolor: '#272B33',
+            bgcolor: '#EEF2F9',
           }}
         />
       </Accordion>

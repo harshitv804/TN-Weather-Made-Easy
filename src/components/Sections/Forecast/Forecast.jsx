@@ -4,6 +4,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Accordion from '../../Accordion/Accordion.jsx';
 import ExternalImage from '../../ExternalImage.jsx';
 import InfoBox from '../../InfoBox.jsx';
+import InfoPoints from '../../InfoPoints.jsx';
 import SectionCard from '../../SectionCard.jsx';
 
 const Forecast = () => {
@@ -12,13 +13,18 @@ const Forecast = () => {
   return (
     <SectionCard title="Rain 🌧️ Forecast 🔮">
       <InfoBox>
-        <Typography variant="body2">
-          Use the Windy app for rain forecasts with popular models like ECMWF
-          (best for mid-range) and GFS (ideal for short-term). Additional models
-          are available on Tropical Tidbits. Rely on Forecast only for
-          precaution, real-time Rainfall quantum is only known by using Nowcast
-          and wind convergence.
+        <Typography variant="subtitle2" sx={{ mb: 1 }}>
+          Quick info
         </Typography>
+        <InfoPoints
+          columns={2}
+          items={[
+            'ECMWF → best for mid-range',
+            'GFS → best for short-term',
+            'More models on Tropical Tidbits',
+            'Use forecast for precaution, Nowcast for real-time rain',
+          ]}
+        />
       </InfoBox>
 
       <Box
@@ -38,9 +44,9 @@ const Forecast = () => {
               display: 'block',
               width: '100%',
               height: { xs: 300, sm: 360, md: 400 },
-              border: '1.5px solid #44474F',
+              border: '1.5px solid #AEB3BD',
               borderRadius: '20px',
-              bgcolor: '#272B33',
+              bgcolor: '#EEF2F9',
             }}
           />
         </Accordion>
@@ -61,8 +67,7 @@ const Forecast = () => {
               maxWidth={320}
             />
             <Typography variant="body2" color="text.secondary">
-              Inside the website enter your city and get forecast for
-              Temperature, Precipitation etc.
+              Pick your city for temperature &amp; rain forecast.
             </Typography>
           </Box>
         </Accordion>
@@ -83,8 +88,7 @@ const Forecast = () => {
               maxWidth={320}
             />
             <Typography variant="body2" color="text.secondary">
-              Inside the website move the slider to see the weather conditions
-              at each forecast time.
+              Move the slider to step through forecast times.
             </Typography>
           </Box>
         </Accordion>

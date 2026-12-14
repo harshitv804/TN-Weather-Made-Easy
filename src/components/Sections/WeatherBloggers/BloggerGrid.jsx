@@ -101,9 +101,9 @@ const BloggerGrid = () => (
                 borderRadius: '50%',
                 objectFit: 'cover',
                 flexShrink: 0,
-                bgcolor: '#272B33',
+                bgcolor: '#E8EEF9',
                 border: '2px solid',
-                borderColor: 'rgba(173, 198, 255, 0.55)',
+                borderColor: 'rgba(11, 87, 208, 0.5)',
               }}
             />
             <Box sx={{ minWidth: 0, flexGrow: 1 }}>
@@ -120,7 +120,7 @@ const BloggerGrid = () => (
                 width: 28,
                 height: 28,
                 borderRadius: '50%',
-                bgcolor: 'rgba(173, 198, 255, 0.12)',
+                bgcolor: 'rgba(11, 87, 208, 0.10)',
                 color: 'primary.main',
                 display: 'flex',
                 alignItems: 'center',

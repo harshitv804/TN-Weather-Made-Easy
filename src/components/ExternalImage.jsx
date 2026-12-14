@@ -19,13 +19,13 @@ const ExternalImage = ({
         p: 1,
         borderRadius: '20px',
         bgcolor: '#F7F9FF',
-        border: '1.5px solid #44474F',
+        border: '1.5px solid #AEB3BD',
         transition:
           'border-color 160ms, transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms',
         '&:hover': {
           borderColor: 'primary.main',
           transform: 'translateY(-2px)',
-          boxShadow: '0 12px 28px rgba(0, 0, 0, 0.4)',
+          boxShadow: '0 12px 26px rgba(11, 87, 208, 0.16)',
         },
         '&:active': { transform: 'scale(0.98)' },
       }}

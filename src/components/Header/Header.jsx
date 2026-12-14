@@ -10,9 +10,9 @@ const Header = () => (
     color="inherit"
     elevation={0}
     sx={{
-      bgcolor: 'rgba(14, 17, 22, 0.86)',
+      bgcolor: 'rgba(247, 249, 255, 0.88)',
       backdropFilter: 'blur(12px)',
-      borderBottom: '1px solid',
+      borderBottom: '1.5px solid',
       borderColor: 'divider',
     }}
   >
@@ -35,9 +35,9 @@ const Header = () => (
             px: 1.5,
             py: 0.75,
             borderRadius: 999,
-            bgcolor: '#0842A0',
-            border: '1.5px solid rgba(173, 198, 255, 0.4)',
-            color: '#D3E3FD',
+            bgcolor: '#D3E3FD',
+            border: '1.5px solid rgba(11, 87, 208, 0.35)',
+            color: '#041E49',
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: '0.04em',
@@ -49,8 +49,8 @@ const Header = () => (
               width: 8,
               height: 8,
               borderRadius: '50%',
-              bgcolor: '#6DD58C',
-              boxShadow: '0 0 0 3px rgba(109, 213, 140, 0.18)',
+              bgcolor: '#146C2E',
+              boxShadow: '0 0 0 3px rgba(20, 108, 46, 0.18)',
               animation: 'pulseDot 1.8s ease-in-out infinite',
             }}
           />

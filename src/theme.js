@@ -1,52 +1,51 @@
 import { createTheme } from '@mui/material/styles';
 
-const primary = '#ADC6FF';
-const onPrimary = '#002E69';
-const primaryContainer = '#0842A0';
-const secondary = '#9FCBFF';
-const tertiary = '#D0BCFF';
-const onSurface = '#E3E2E6';
-const onSurfaceVariant = '#B0B4BE';
-const outline = '#8E9099';
-const outlineVariant = '#44474F';
-const surfaceLowest = '#0B0E13';
-const surfaceLow = '#171B21';
-const surface = '#1D2128';
-const surfaceHigh = '#272B33';
-const surfaceHighest = '#32363F';
+const primary = '#0B57D0';
+const onPrimary = '#FFFFFF';
+const primaryContainer = '#D3E3FD';
+const secondary = '#00639B';
+const tertiary = '#6750A4';
+const onSurface = '#191C20';
+const onSurfaceVariant = '#43474E';
+const outline = '#73777F';
+const outlineVariant = '#AEB3BD';
+const surfaceLowest = '#FFFFFF';
+const surfaceLow = '#F1F4FB';
+const surface = '#FFFFFF';
+const surfaceHigh = '#E8EEF9';
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
+    mode: 'light',
     primary: {
       main: primary,
-      light: '#D3E3FD',
-      dark: '#7BA6F5',
+      light: '#3B6FD9',
+      dark: '#0842A0',
       contrastText: onPrimary,
     },
     secondary: {
       main: secondary,
-      light: '#CDE5FF',
-      dark: '#6FB4EE',
-      contrastText: '#003354',
+      light: '#3B82B8',
+      dark: '#004A75',
+      contrastText: '#FFFFFF',
     },
     tertiary: {
       main: tertiary,
-      light: '#EADDFF',
-      dark: '#B39DDB',
-      contrastText: '#3A1D6E',
+      light: '#8B75BC',
+      dark: '#4F378B',
+      contrastText: '#FFFFFF',
     },
-    error: { main: '#FFB4AB', dark: '#FF897D', contrastText: '#690005' },
-    warning: { main: '#FFB951', dark: '#E09A2F', contrastText: '#432C00' },
-    info: { main: '#9FCBFF', dark: '#6FB4EE', contrastText: '#003354' },
-    success: { main: '#6DD58C', dark: '#4BB96B', contrastText: '#00391A' },
-    background: { default: '#0E1116', paper: surfaceLow },
+    error: { main: '#BA1A1A', dark: '#93000A', contrastText: '#FFFFFF' },
+    warning: { main: '#7D5700', dark: '#5C4000', contrastText: '#FFFFFF' },
+    info: { main: '#00639B', dark: '#004A75', contrastText: '#FFFFFF' },
+    success: { main: '#146C2E', dark: '#0E4F21', contrastText: '#FFFFFF' },
+    background: { default: '#F7F9FF', paper: surfaceLowest },
     text: { primary: onSurface, secondary: onSurfaceVariant },
     divider: outlineVariant,
     action: {
-      hover: 'rgba(173, 198, 255, 0.08)',
-      selected: 'rgba(173, 198, 255, 0.16)',
-      disabled: 'rgba(227, 226, 230, 0.38)',
+      hover: 'rgba(11, 87, 208, 0.06)',
+      selected: 'rgba(11, 87, 208, 0.12)',
+      disabled: 'rgba(25, 28, 32, 0.38)',
     },
   },
   shape: { borderRadius: 12 },
@@ -71,18 +70,18 @@ const theme = createTheme({
       styleOverrides: {
         html: { scrollBehavior: 'smooth' },
         body: {
-          backgroundColor: '#0E1116',
+          backgroundColor: '#F7F9FF',
           color: onSurface,
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
         },
-        '::selection': { backgroundColor: 'rgba(173, 198, 255, 0.28)' },
+        '::selection': { backgroundColor: 'rgba(11, 87, 208, 0.18)' },
         '*::-webkit-scrollbar': { width: 10, height: 10 },
-        '*::-webkit-scrollbar-track': { backgroundColor: surfaceLowest },
+        '*::-webkit-scrollbar-track': { backgroundColor: '#EEF2F9' },
         '*::-webkit-scrollbar-thumb': {
-          backgroundColor: surfaceHighest,
+          backgroundColor: '#C3C6CF',
           borderRadius: 999,
-          border: '2px solid #0E1116',
+          border: '2px solid #EEF2F9',
         },
         '@keyframes riseIn': {
           from: { opacity: 0, transform: 'translateY(16px) scale(0.985)' },
@@ -128,8 +127,8 @@ const theme = createTheme({
           '&:before': { display: 'none' },
           '&.Mui-expanded': {
             margin: 0,
-            borderColor: 'rgba(173, 198, 255, 0.6)',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
+            borderColor: 'rgba(11, 87, 208, 0.55)',
+            boxShadow: '0 10px 26px rgba(11, 87, 208, 0.12)',
           },
         },
       },
@@ -142,13 +141,13 @@ const theme = createTheme({
           paddingRight: 14,
           borderRadius: 20,
           transition: 'background-color 150ms',
-          '&:hover': { backgroundColor: 'rgba(173, 198, 255, 0.07)' },
-          '&:active': { backgroundColor: 'rgba(173, 198, 255, 0.12)' },
-          '&.Mui-focusVisible': { backgroundColor: 'rgba(173, 198, 255, 0.12)' },
+          '&:hover': { backgroundColor: 'rgba(11, 87, 208, 0.05)' },
+          '&:active': { backgroundColor: 'rgba(11, 87, 208, 0.10)' },
+          '&.Mui-focusVisible': { backgroundColor: 'rgba(11, 87, 208, 0.10)' },
           '&.Mui-expanded': { minHeight: 56 },
           '& .MuiAccordionSummary-expandIconWrapper': {
             color: primary,
-            backgroundColor: 'rgba(173, 198, 255, 0.12)',
+            backgroundColor: 'rgba(11, 87, 208, 0.10)',
             borderRadius: '50%',
             width: 30,
             height: 30,
@@ -192,7 +191,7 @@ const theme = createTheme({
         contained: {
           backgroundColor: primary,
           color: onPrimary,
-          '&:hover': { backgroundColor: '#C3D6FF' },
+          '&:hover': { backgroundColor: '#0842A0' },
         },
       },
     },
@@ -218,8 +217,8 @@ const theme = createTheme({
             'transform 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms, box-shadow 200ms, background-color 200ms',
           '&:hover': {
             transform: 'translateY(-3px)',
-            borderColor: 'rgba(173, 198, 255, 0.65)',
-            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.42)',
+            borderColor: 'rgba(11, 87, 208, 0.55)',
+            boxShadow: '0 14px 30px rgba(11, 87, 208, 0.14)',
           },
           '&:active': { transform: 'translateY(-1px) scale(0.985)' },
         },
@@ -227,7 +226,7 @@ const theme = createTheme({
     },
     MuiCardActionArea: {
       styleOverrides: {
-        focusHighlight: { backgroundColor: 'rgba(173, 198, 255, 0.16)' },
+        focusHighlight: { backgroundColor: 'rgba(11, 87, 208, 0.14)' },
       },
     },
     MuiChip: {
@@ -265,7 +264,7 @@ const theme = createTheme({
             backgroundColor: primary,
             color: onPrimary,
             borderColor: primary,
-            '&:hover': { backgroundColor: '#C3D6FF' },
+            '&:hover': { backgroundColor: '#0842A0' },
           },
         },
       },
